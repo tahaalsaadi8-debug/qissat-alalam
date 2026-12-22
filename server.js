@@ -19,7 +19,7 @@ const COUNTRIES = {
 };
 
 const OPENINGS = [
-  'في ليلة ما فيها قمر، وصلت رسالة غريبة إلى باب بيت ما يعرفه أحد، وكان مكتوب عليها كلمة وحدة بس:',
+  'في ليلة ما فيها قمر، وصلت رسالة غريبة إلى باب بيت ما يعرفه أحد، وكان مكتوب عليها جملة قصيرة غريبة:',
   'صحى البطل على صوت يناديه باسمه من داخل المراية، ولما قرّب منها شاف وجهه يبتسم ويقول:',
   'آخر قطار بالمدينة وقف فجأة بنص الصحراء، ونزل منه رجل شايل صندوق يتحرك من داخل، وقال للركاب:',
   'لقى الصياد سمكة ذهبية تتكلم كل لغات العالم، بس طلبت منه طلب واحد غريب قبل ما تحقق أمنيته:'
@@ -74,13 +74,19 @@ function state() {
     const x = all[i];
     if (x.sys || seen.has(x.pid)) continue;
     seen.add(x.pid);
-    recent.push({ name: x.name, country: x.country, flag: x.flag, word: x.w });
+    const sentence = x.gid
+      ? all.filter(y => y.gid === x.gid).map(y => y.w).join(' ')
+      : x.w;
+    recent.push({ name: x.name, country: x.country, flag: x.flag, word: sentence, sentence });
   }
   const last = chapter.words[chapter.words.length - 1] || null;
+  const lastSentence = last
+    ? (last.gid ? chapter.words.filter(y => y.gid === last.gid).map(y => y.w).join(' ') : last.w)
+    : null;
   return {
     chapter: chapter.num, limit: CHAPTER_LIMIT,
-    words: chapter.words.map(x => ({ w: x.w, name: x.name, flag: x.flag, country: x.country })),
-    lastWriter: last ? { name: last.name, flag: last.flag, country: last.country, word: last.w } : null,
+    words: chapter.words.map(x => ({ w: x.w, name: x.name, flag: x.flag, country: x.country, gid: x.gid || null, sys: !!x.sys })),
+    lastWriter: last ? { name: last.name, flag: last.flag, country: last.country, word: lastSentence, sentence: lastSentence, sys: !!last.sys } : null,
     totalWords, writers: writers.size, online: online.size, visits,
     recent,
     countries: Object.entries(countryCount).sort((a,b)=>b[1]-a[1]).slice(0,8)
@@ -122,7 +128,7 @@ const server = http.createServer(async (req, res) => {
   if (p.startsWith('/api/archive/')) {
     const n = parseInt(p.split('/').pop(), 10);
     const c = archive.find(x => x.num === n);
-    if (!c) return json(res, 404, { error: 'ما لقينا الفصل' });
+    if (!c) return json(res, 404, { error: url.searchParams.get('lang') === 'en' ? "We couldn't find that chapter" : 'ما لقينا الفصل' });
     return json(res, 200, { num: c.num, text: c.words.map(x => x.w).join(' ') });
   }
   if (p === '/api/heartbeat' && req.method === 'POST') {
@@ -130,27 +136,32 @@ const server = http.createServer(async (req, res) => {
     if (b.pid) online.set(String(b.pid).slice(0, 64), Date.now());
     return json(res, 200, { online: state().online });
   }
-  if (p === '/api/word' && req.method === 'POST') {
+  if ((p === '/api/word' || p === '/api/sentence') && req.method === 'POST') {
     const b = await readBody(req);
+    const lang = b.lang === 'en' ? 'en' : 'ar';
+    const msg = (ar, en) => lang === 'en' ? en : ar;
     const pid = String(b.pid || '').slice(0, 64);
-    const word = String(b.word || '').trim();
-    const name = (String(b.name || '').trim() || 'كاتب مجهول').slice(0, 20);
+    const sentence = String(b.sentence || b.word || '').trim().replace(/\s+/g, ' ');
+    const tokens = sentence ? sentence.split(' ') : [];
+    const name = (String(b.name || '').trim() || msg('كاتب مجهول', 'Anonymous writer')).slice(0, 20);
     const country = COUNTRIES[b.country] ? b.country : 'أخرى';
-    if (!pid) return json(res, 400, { error: 'حدّث الصفحة وحاول مرة ثانية' });
-    if (!word) return json(res, 400, { error: 'اكتب كلمة أول' });
-    if (/\s/.test(word)) return json(res, 400, { error: 'كلمة وحدة بس يا بطل، بدون مسافات' });
-    if (word.length > 24) return json(res, 400, { error: 'الكلمة طويلة مرة، اختصرها' });
-    if (/https?:|www\.|\.(com|net|org|io|app|me|co)\b/i.test(word)) return json(res, 400, { error: 'الروابط ممنوعة في القصة' });
-    const n = norm(word);
-    if (BAD.some(bad => n.includes(norm(bad)))) return json(res, 400, { error: 'ذي الكلمة ما تناسب القصة، اختر غيرها' });
-    if (pid === lastWriterPid) return json(res, 429, { error: 'أنت كتبت آخر كلمة، خلّ غيرك يكمل بعدك' });
+    if (!pid) return json(res, 400, { error: msg('حدّث الصفحة وحاول مرة ثانية', 'Refresh the page and try again') });
+    if (!sentence) return json(res, 400, { error: msg('اكتب جملة قصيرة أول ✍️', 'Write a short sentence first ✍️') });
+    if (tokens.length < 3) return json(res, 400, { error: msg('قرّبت! اكتب 3 كلمات على الأقل', 'Almost there! Write at least 3 words') });
+    if (tokens.length > 5) return json(res, 400, { error: msg('طويلة شوي، خلّها 5 كلمات كحد أقصى', 'A little long — keep it to 5 words at most') });
+    if (sentence.length > 90 || tokens.some(w => w.length > 24)) return json(res, 400, { error: msg('الجملة طويلة مرة، اختصرها شوي', 'That sentence is too long, shorten it a bit') });
+    if (/https?:|www\.|\.(com|net|org|io|app|me|co)\b/i.test(sentence)) return json(res, 400, { error: msg('الروابط ممنوعة في القصة', 'Links are not allowed in the story') });
+    if (tokens.some(w => { const n = norm(w); return BAD.some(bad => n.includes(norm(bad))); }))
+      return json(res, 400, { error: msg('فيه كلمة ما تناسب القصة، بدّلها', "One word doesn't fit the story, please change it") });
+    if (pid === lastWriterPid) return json(res, 429, { error: msg('أنت كتبت آخر جملة، خلّ غيرك يكمل بعدك', 'You wrote the last sentence — let someone else continue') });
     const now = Date.now();
     const wait = COOLDOWN_MS - (now - (lastAdd.get(pid) || 0));
-    if (wait > 0) return json(res, 429, { error: `اهدأ شوي، باقي ${Math.ceil(wait/1000)} ثانية وتقدر تكتب`, wait: Math.ceil(wait/1000) });
-    chapter.words.push({ w: word, name, country, flag: COUNTRIES[country], ts: now, pid });
-    totalWords++;
+    if (wait > 0) return json(res, 429, { error: msg(`اهدأ شوي، باقي ${Math.ceil(wait/1000)} ثانية وتقدر تكتب`, `Hang on, you can write again in ${Math.ceil(wait/1000)} seconds`), wait: Math.ceil(wait/1000) });
+    const gid = 'g' + now.toString(36) + Math.random().toString(36).slice(2, 8);
+    tokens.forEach(w => chapter.words.push({ w, name, country, flag: COUNTRIES[country], ts: now, pid, gid }));
+    totalWords += tokens.length;
     writers.add(pid);
-    countryCount[country] = (countryCount[country] || 0) + 1;
+    countryCount[country] = (countryCount[country] || 0) + tokens.length;
     lastAdd.set(pid, now);
     lastWriterPid = pid;
     online.set(pid, now);
@@ -166,7 +177,7 @@ const server = http.createServer(async (req, res) => {
 <h1>📖 قصة العالم — إحصائيات</h1>
 <p>الزيارات: <b>${s.visits}</b> · الكلمات: <b>${s.totalWords}</b> · الكتّاب: <b>${s.writers}</b> · متصلين الآن: <b>${s.online}</b></p>
 <p>الفصل الحالي: <b>${s.chapter}</b> (${s.words.length}/${s.limit} كلمة) · فصول بالأرشيف: <b>${s.archive.length}</b></p>
-<p>آخر كاتب: <b>${s.lastWriter ? s.lastWriter.flag + ' ' + s.lastWriter.name + ' — «' + s.lastWriter.word + '»' : '—'}</b></p>
+<p>آخر كاتب: <b>${s.lastWriter ? s.lastWriter.flag + ' ' + s.lastWriter.name + ' — «' + s.lastWriter.sentence + '»' : '—'}</b></p>
 </body></html>`, 'text/html; charset=utf-8');
   }
   return send(res, 404, 'not found', 'text/plain');

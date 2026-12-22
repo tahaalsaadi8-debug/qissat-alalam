@@ -1,1 +1,1 @@
-{"description":"قصة العالم — قصة وحدة يكتبها العالم كلمة كلمة","engines":{"node":">=18"},"main":"server.js","name":"qissat-alalam","scripts":{"start":"node server.js"},"version":"1.0.0"}
+{"description": "قصة العالم — قصة وحدة يكتبها العالم، كل واحد يضيف جملة من 3 إلى 5 كلمات", "engines": {"node": ">=18"}, "main": "server.js", "name": "qissat-alalam", "scripts": {"start": "node server.js"}, "version": "1.0.0"}
