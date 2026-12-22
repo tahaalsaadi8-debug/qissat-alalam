@@ -60,11 +60,11 @@ h1{margin:4px 0 0;font-size:44px;font-weight:900;letter-spacing:.5px}
 .progress{height:8px;background:rgba(93,74,54,.15);border-radius:99px;overflow:hidden;margin:8px 4px 16px}
 .progress i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red),var(--red) 8px,var(--red-dark) 8px,var(--red-dark) 16px);border-radius:99px;transition:width .6s}
 #story{font-size:23px;line-height:2.05;text-align:justify;word-spacing:1px}
-#story .w{display:inline}
-#story .w.new{animation:inkIn .9s ease both;color:var(--red-dark);font-weight:700}
-#story .w.last{background:linear-gradient(transparent 62%,rgba(255,205,90,.75) 62%);padding:0 3px;border-radius:3px;font-weight:800}
+#story .w,#story .seg{display:inline}
+#story .seg.new{animation:inkIn .9s ease both;color:var(--red-dark);font-weight:700}
+#story .seg.last{background:linear-gradient(transparent 62%,rgba(255,205,90,.75) 62%);padding:0 3px;border-radius:3px;font-weight:800}
 @keyframes inkIn{from{opacity:0;filter:blur(4px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
-@media (prefers-reduced-motion:reduce){#story .w.new{animation:none}}
+@media (prefers-reduced-motion:reduce){#story .seg.new{animation:none}}
 .last-writer{text-align:center;margin-top:14px;color:var(--ink-soft);font-size:15px}
 .last-writer b{color:var(--ink)}
 form.add{margin-top:20px;background:rgba(255,251,240,.7);border:1px solid var(--line);
@@ -106,12 +106,21 @@ button.seal-btn:disabled{opacity:.55;cursor:wait}
   padding:11px 22px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;
   border:2px solid var(--ink);color:var(--ink);background:transparent}
 .share a{background:var(--ink);color:var(--paper)}
-.archive{margin-top:20px}
-.archive .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font:inherit;cursor:pointer;border:1.5px dashed var(--gold);background:rgba(255,251,240,.7);
-  border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink);min-height:42px}
-#archiveText{margin-top:12px;font-size:18px;line-height:1.95;text-align:justify;display:none;
-  background:rgba(255,251,240,.7);border:1px solid var(--line);border-radius:14px;padding:16px}
+.completed{margin-top:22px}
+.completed h2{text-align:center;font-size:22px;margin:0 0 4px}
+.completed .sub{text-align:center;color:var(--ink-soft);margin:0 0 14px;font-size:15px}
+.done-card{background:linear-gradient(180deg,#fdf6e3,#f8ecd2);border:1px solid var(--line);
+  border-radius:6px 18px 6px 18px;box-shadow:0 6px 18px rgba(93,74,54,.16);
+  padding:14px 18px;margin-bottom:12px;position:relative}
+.done-card summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:44px;align-items:center}
+.done-card summary::-webkit-details-marker{display:none}
+.done-card summary .meta{color:var(--ink-soft);font-weight:600;font-size:14px}
+.done-card .done-text{font-size:19px;line-height:2;text-align:justify;margin-top:10px;
+  border-top:1.5px dashed rgba(178,58,46,.4);padding-top:12px}
+.done-card .done-writers{color:var(--ink-soft);font-size:14px;margin-top:10px}
+.completed .empty{text-align:center;color:var(--ink-soft);background:rgba(255,251,240,.65);
+  border:1px dashed var(--line);border-radius:14px;padding:16px}
 footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
 </style>
 </head>
@@ -125,7 +134,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
     <div class="seal">📖</div>
     <h1 id="siteTitle">قصة العالم</h1>
     <div class="subtitle" id="siteSubtitle">The World's Story</div>
-    <p class="tag" id="tagline">قصة وحدة يكتبها العالم… جملة منك، وجملة من غيرك ✍️</p>
+    <p class="tag" id="tagline">قصة قصيرة يكتبها العالم وتكتمل عند 50 كلمة… جملة منك، وجملة من غيرك ✍️</p>
   </header>
 
   <div class="stats">
@@ -137,7 +146,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
   <div class="thread"></div>
 
   <section class="manuscript" id="manuscript" aria-label="القصة">
-    <div class="chapter-tag" id="chapterTag">الفصل الأول</div>
+    <div class="chapter-tag" id="chapterTag">القصة الحالية رقم 1</div>
     <div class="progress"><i id="progBar" style="width:0%"></i></div>
     <div id="story" dir="auto">جارٍ فتح المخطوطة…</div>
     <div class="last-writer" id="lastWriter"></div>
@@ -165,10 +174,10 @@ footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
     <section class="card"><h2 id="countriesTitle">🏆 أكثر الدول مساهمة</h2><ul id="countries"><li>لسا ما حد كتب</li></ul></section>
   </div>
 
-  <section class="card archive" id="archiveBox" hidden>
-    <h2 id="archiveTitle">📚 فصول خلصت — اقرأها</h2>
-    <div class="chips" id="archiveChips"></div>
-    <div id="archiveText" dir="auto"></div>
+  <section class="completed" id="completedBox">
+    <h2 id="archiveTitle">📚 قصص اكتملت</h2>
+    <p class="sub" id="completedSub">كل قصة تكتمل عند 50 كلمة… اقرأ اللي خلصت واستمتع</p>
+    <div id="completedList"></div>
   </section>
 
   <div class="share">
@@ -203,7 +212,7 @@ const I18N = {
   ar: {
     title: 'قصة العالم | جملة منك وجملة من العالم',
     siteTitle: 'قصة العالم', siteSubtitle: "The World's Story",
-    tagline: 'قصة وحدة يكتبها العالم… جملة منك، وجملة من غيرك ✍️',
+    tagline: 'قصة قصيرة يكتبها العالم وتكتمل عند 50 كلمة… جملة منك، وجملة من غيرك ✍️',
     online: 'متصلين الآن', storyWords: 'كلمات القصة', writers: 'كتّاب شاركوا',
     storyLabel: 'القصة', opening: 'جارٍ فتح المخطوطة…',
     addLabel: 'أضف جملتك للقصة (من 3 إلى 5 كلمات)',
@@ -214,11 +223,15 @@ const I18N = {
     hintTooMany: 'طويلة شوي، خلّها 5 كلمات كحد أقصى',
     namePlaceholder: 'اسمك المستعار (اختياري)', countryLabel: 'دولتك',
     recentTitle: '🕯️ أحدث الكتّاب', countriesTitle: '🏆 أكثر الدول مساهمة',
-    archiveTitle: '📚 فصول خلصت — اقرأها',
+    archiveTitle: '📚 قصص اكتملت',
+    completedSub: 'كل قصة تكتمل عند 50 كلمة… اقرأ اللي خلصت واستمتع',
+    completedEmpty: 'لسا ما اكتملت أول قصة… يمكن جملتك تكمّلها',
+    storyNum: n => 'القصة رقم ' + n,
+    writersUnit: 'كتّاب', writtenBy: 'كتبها:',
     nobody: 'لسا ما حد كتب، كن أول واحد',
     wa: 'شاركها واتساب 💬', copy: 'انسخ الرابط 🔗',
     footer: 'كل جملة تنكتب تبقى في القصة… اختر كلماتك زين 🌍',
-    chapter: n => 'الفصل ' + (CH_NAMES[n-1] || n),
+    chapter: n => 'القصة الحالية رقم ' + n,
     wordsUnit: 'كلمة',
     lastBy: (flag, name, country) => 'آخر جملة كتبها ' + flag + ' <b>' + name + '</b> من ' + country + '… دورك تكمل',
     storyBegun: 'القصة بدأت… دورك تكملها بجملة من 3 إلى 5 كلمات',
@@ -227,7 +240,7 @@ const I18N = {
     tooFew: 'قرّبت! اكتب 3 كلمات على الأقل',
     tooMany: 'طويلة شوي، خلّها 5 كلمات كحد أقصى',
     sealed: 'انكتبت جملتك في قصة العالم 📖',
-    sealedChapter: 'جملتك ختمت الفصل! بدأ فصل جديد 🎉',
+    sealedChapter: 'جملتك كمّلت القصة! بدأت قصة جديدة 🎉',
     genericError: 'صار خطأ، حاول مرة ثانية',
     serverError: 'ما وصلنا للخادم، حاول مرة ثانية',
     copied: 'اننسخ الرابط 🔗',
@@ -236,7 +249,7 @@ const I18N = {
   en: {
     title: "The World's Story | A sentence from you, a sentence from the world",
     siteTitle: "The World's Story", siteSubtitle: 'قصة العالم',
-    tagline: 'One story written by the whole world… a sentence from you, a sentence from someone else ✍️',
+    tagline: 'A short story written by the whole world, complete at 50 words… a sentence from you, a sentence from someone else ✍️',
     online: 'Online now', storyWords: 'Story words', writers: 'Writers so far',
     storyLabel: 'The story', opening: 'Opening the manuscript…',
     addLabel: 'Add your sentence to the story (3 to 5 words)',
@@ -247,11 +260,15 @@ const I18N = {
     hintTooMany: 'A little long — keep it to 5 words at most',
     namePlaceholder: 'Your nickname (optional)', countryLabel: 'Your country',
     recentTitle: '🕯️ Latest writers', countriesTitle: '🏆 Top contributing countries',
-    archiveTitle: '📚 Finished chapters — read them',
+    archiveTitle: '📚 Completed stories',
+    completedSub: 'Every story is complete at 50 words… read the finished ones and enjoy',
+    completedEmpty: 'No story has been completed yet… your sentence might finish the first',
+    storyNum: n => 'Story #' + n,
+    writersUnit: 'writers', writtenBy: 'Written by:',
     nobody: 'No one has written yet, be the first',
     wa: 'Share on WhatsApp 💬', copy: 'Copy the link 🔗',
     footer: 'Every sentence stays in the story… choose your words well 🌍',
-    chapter: n => 'Chapter ' + n,
+    chapter: n => 'Current story #' + n,
     wordsUnit: 'words',
     lastBy: (flag, name, country) => 'Last sentence by ' + flag + ' <b>' + name + '</b> from ' + country + '… your turn to continue',
     storyBegun: 'The story has begun… continue it with a sentence of 3 to 5 words',
@@ -260,7 +277,7 @@ const I18N = {
     tooFew: 'Almost there! Write at least 3 words',
     tooMany: 'A little long — keep it to 5 words at most',
     sealed: "Your sentence is now part of the world's story 📖",
-    sealedChapter: 'Your sentence sealed the chapter! A new one has begun 🎉',
+    sealedChapter: 'Your sentence completed the story! A new one has begun 🎉',
     genericError: 'Something went wrong, try again',
     serverError: "Couldn't reach the server, try again",
     copied: 'Link copied 🔗',
@@ -320,6 +337,7 @@ function applyLang(){
   $('recentTitle').textContent = t('recentTitle');
   $('countriesTitle').textContent = t('countriesTitle');
   $('archiveTitle').textContent = t('archiveTitle');
+  $('completedSub').textContent = t('completedSub');
   $('waShare').textContent = t('wa');
   $('copyBtn').textContent = t('copy');
   $('footerText').textContent = t('footer');
@@ -345,15 +363,17 @@ function render(s){
   $('stWriters').textContent = s.writers;
   $('chapterTag').textContent = t('chapter')(s.chapter) + ' · ' + s.words.length + ' / ' + s.limit + ' ' + t('wordsUnit');
   $('progBar').style.width = Math.min(100, s.words.length / s.limit * 100) + '%';
+  const segs = s.segments && s.segments.length ? s.segments
+    : s.words.map(x => ({ gid: x.gid, ar: x.ar || x.w, en: x.en || x.w, name: x.name, flag: x.flag, sys: x.sys }));
   const sameChapter = s.chapter === curChapter;
-  if(!sameChapter || s.words.length !== curCount){
-    const prev = sameChapter && curCount > 0 ? curCount : s.words.length;
-    const lastGid = s.words.length ? s.words[s.words.length-1].gid : null;
-    $('story').innerHTML = s.words.map((x,i)=>{
-      const cls = 'w' + (i >= prev ? ' new' : '') + (lastGid && x.gid === lastGid ? ' last' : '');
-      return `<span class="${cls}" title="${esc(x.flag)} ${esc(writerName(x.name))}">${esc(x.w)}</span>`;
+  if(!sameChapter || s.words.length !== curCount || render._lang !== lang){
+    const prevSegs = sameChapter && curCount > 0 && render._lang === lang ? render._segs : segs.length;
+    $('story').innerHTML = segs.map((x,i)=>{
+      const text = (lang === 'en' ? x.en : x.ar) || x.ar || x.en || '';
+      const cls = 'seg' + (i >= prevSegs ? ' new' : '') + (i === segs.length - 1 && !x.sys ? ' last' : '');
+      return `<span class="${cls}" title="${esc(x.flag)} ${esc(writerName(x.name))}">${esc(text)}</span>`;
     }).join(' ');
-    curChapter = s.chapter; curCount = s.words.length;
+    curChapter = s.chapter; curCount = s.words.length; render._segs = segs.length; render._lang = lang;
   }
   if(s.lastWriter){
     $('lastWriter').innerHTML = s.lastWriter.sys
@@ -362,22 +382,25 @@ function render(s){
   }
   const quote = lang === 'en' ? ['“','”'] : ['«','»'];
   $('recent').innerHTML = s.recent.length
-    ? s.recent.map(r=>`<li><span>${esc(r.flag)} ${esc(writerName(r.name))}</span><span class="n">${quote[0]}${esc(r.sentence || r.word)}${quote[1]}</span></li>`).join('')
+    ? s.recent.map(r=>`<li><span>${esc(r.flag)} ${esc(writerName(r.name))}</span><span class="n">${quote[0]}${esc((lang === 'en' ? r.sentenceEn : r.sentenceAr) || r.sentence || r.word)}${quote[1]}</span></li>`).join('')
     : '<li>' + esc(t('nobody')) + '</li>';
   $('countries').innerHTML = s.countries.length
     ? s.countries.map(c=>`<li><span>${esc(c.flag)} ${esc(countryName(c.country))}</span><span class="n">${c.n} ${esc(t('wordsUnit'))}</span></li>`).join('')
     : '<li>' + esc(t('nobody')) + '</li>';
-  if(s.archive.length){
-    $('archiveBox').hidden = false;
-    $('archiveChips').innerHTML = s.archive.map(a=>
-      `<button type="button" class="chip" data-ch="${a.num}">${esc(t('chapter')(a.num))} (${a.count} ${esc(t('wordsUnit'))})</button>`).join('');
-    document.querySelectorAll('.chip').forEach(btn=>btn.onclick = async ()=>{
-      const r = await fetch('/api/archive/' + btn.dataset.ch + '?lang=' + lang);
-      const d = await r.json();
-      const box = $('archiveText');
-      box.style.display = 'block';
-      box.textContent = d.text || d.error || '';
-    });
+  const archKey = s.archive.length + ':' + lang;
+  if(render._archKey !== archKey){
+    render._archKey = archKey;
+    $('completedList').innerHTML = s.archive.length
+      ? s.archive.map(a=>{
+          const text = (lang === 'en' ? a.textEn : a.textAr) || a.textAr || a.textEn || '';
+          const writers = (a.writers || []).map(w=>esc(w.flag) + ' ' + esc(writerName(w.name))).join('، ');
+          return `<details class="done-card"><summary><span>📖 ${esc(t('storyNum')(a.num))}</span>` +
+            `<span class="meta">${a.count} ${esc(t('wordsUnit'))} · ${a.writerCount || 0} ${esc(t('writersUnit'))}</span></summary>` +
+            `<div class="done-text" dir="auto">${esc(text)}</div>` +
+            (writers ? `<div class="done-writers">${esc(t('writtenBy'))} ${writers}</div>` : '') +
+            `</details>`;
+        }).join('')
+      : '<div class="empty">' + esc(t('completedEmpty')) + '</div>';
   }
 }
 
