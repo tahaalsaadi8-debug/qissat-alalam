@@ -6,7 +6,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
-const CHAPTER_LIMIT = 300;
+const CHAPTER_LIMIT = 50;
 const COOLDOWN_MS = 15000;
 
 const COUNTRIES = {
@@ -21,19 +21,19 @@ const COUNTRIES = {
 
 // جمل بدء الفصول والبذرة بترجمات يدوية (ar/en)
 const OPENINGS = [
-  { ar: 'في ليلة ما فيها قمر، وصلت رسالة غريبة إلى باب بيت ما يعرفه أحد، وكان مكتوب عليها جملة قصيرة غريبة:',
-    en: 'On a moonless night, a strange letter arrived at the door of a house no one knew, and on it was written one short, strange sentence:' },
-  { ar: 'صحى البطل على صوت يناديه باسمه من داخل المراية، ولما قرّب منها شاف وجهه يبتسم ويقول:',
-    en: 'The hero woke to a voice calling his name from inside the mirror, and when he stepped closer, he saw his own face smiling and saying:' },
-  { ar: 'آخر قطار بالمدينة وقف فجأة بنص الصحراء، ونزل منه رجل شايل صندوق يتحرك من داخل، وقال للركاب:',
-    en: 'The last train in the city stopped suddenly in the middle of the desert, and a man stepped off carrying a box that moved from inside, and said to the passengers:' },
-  { ar: 'لقى الصياد سمكة ذهبية تتكلم كل لغات العالم، بس طلبت منه طلب واحد غريب قبل ما تحقق أمنيته:',
-    en: 'The fisherman found a golden fish that spoke every language in the world, but it asked him for one strange thing before granting his wish:' }
+  { ar: 'وصلت رسالة غريبة بلا اسم، ومكتوب عليها: لا تفتح الصندوق.',
+    en: 'A strange unsigned letter arrived, saying: do not open the box.' },
+  { ar: 'من داخل المراية، ابتسم وجهه وقال: جاء دورك الآن.',
+    en: 'From inside the mirror, his face smiled and said: your turn.' },
+  { ar: 'توقف القطار بنص الصحراء، ونزل رجل يحمل صندوقاً يتحرك.',
+    en: 'The train stopped in the desert; a man stepped off carrying a moving box.' },
+  { ar: 'قالت السمكة الذهبية: أمنيتك جاهزة، بس بشرط واحد غريب.',
+    en: 'The golden fish said: your wish is ready, with one strange condition.' }
 ];
 
 const SEED = {
-  ar: 'في مدينة على طرف البحر، كان فيه باب قديم ما انفتح من مئة سنة، وكل ليلة يسمعون وراه خطوات تقرّب، لين سمعوا طرقة قوية وصوتاً يقول:',
-  en: 'In a city by the sea, there was an old door that had not opened in a hundred years, and every night they heard footsteps approaching behind it, until they heard a loud knock and a voice saying:'
+  ar: 'طرق الباب القديم ثلاث طرقات، ثم سكت كل شيء فجأة.',
+  en: 'The old door knocked three times, then everything suddenly went silent.'
 };
 
 // اكتشاف لغة المساهمة من الحروف: عربية غالبة = ar، غيرها en
@@ -160,7 +160,18 @@ function state() {
     recent,
     countries: Object.entries(countryCount).sort((a,b)=>b[1]-a[1]).slice(0,8)
       .map(([c,n]) => ({ country: c, flag: COUNTRIES[c] || '🌍', n })),
-    archive: archive.map(c => ({ num: c.num, count: c.words.length }))
+    archive: [...archive].reverse().map(c => {
+      const segs = segmentsOf(c.words);
+      const seenW = new Set(); const writersList = [];
+      for (const x of c.words) {
+        if (x.sys || !x.pid || seenW.has(x.pid)) continue;
+        seenW.add(x.pid);
+        writersList.push({ name: x.name, flag: x.flag, country: x.country });
+      }
+      return { num: c.num, count: c.words.length, segments: segs,
+        textAr: segs.map(x => x.ar).join(' '), textEn: segs.map(x => x.en).join(' '),
+        writers: writersList, writerCount: writersList.length };
+    })
   };
 }
 
@@ -249,7 +260,7 @@ const server = http.createServer(async (req, res) => {
 <body style="font-family:sans-serif;background:#f3e6cf;color:#2b2118;padding:24px">
 <h1>📖 قصة العالم — إحصائيات</h1>
 <p>الزيارات: <b>${s.visits}</b> · الكلمات: <b>${s.totalWords}</b> · الكتّاب: <b>${s.writers}</b> · متصلين الآن: <b>${s.online}</b></p>
-<p>الفصل الحالي: <b>${s.chapter}</b> (${s.words.length}/${s.limit} كلمة) · فصول بالأرشيف: <b>${s.archive.length}</b></p>
+<p>الفصل الحالي: <b>${s.chapter}</b> (${s.words.length}/${s.limit} كلمة) · قصص مكتملة: <b>${s.archive.length}</b></p>
 <p>آخر كاتب: <b>${s.lastWriter ? s.lastWriter.flag + ' ' + s.lastWriter.name + ' — «' + s.lastWriter.sentence + '»' : '—'}</b></p>
 </body></html>`, 'text/html; charset=utf-8');
   }
