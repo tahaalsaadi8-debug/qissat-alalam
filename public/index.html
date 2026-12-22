@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصة العالم | كلمة منك وكلمة من العالم</title>
+<meta name="description" content="قصة وحدة يكتبها العالم كلمة كلمة. أضف كلمتك وخلي القصة تكمل.">
+<meta property="og:title" content="قصة العالم 📖">
+<meta property="og:description" content="قصة وحدة يكتبها العالم كلمة كلمة. أضف كلمتك!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="قصة العالم 📖">
+<meta name="twitter:description" content="قصة وحدة يكتبها العالم كلمة كلمة. أضف كلمتك!">
+<meta name="twitter:image" content="/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web@1.0.0/thmanyah.css">
+<style>
+:root{
+  --paper:#f3e6cf; --paper2:#ecd9b8; --ink:#2b2118; --ink-soft:#5d4a36;
+  --red:#b23a2e; --red-dark:#8c2b21; --gold:#b8862f; --line:#d8c49c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Thmanyah',system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(184,134,47,.18),transparent 55%),
+    radial-gradient(ellipse at 90% 100%,rgba(178,58,46,.12),transparent 50%),
+    repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(93,74,54,.05) 32px),
+    linear-gradient(160deg,#f7ecd4,var(--paper) 45%,var(--paper2));
+  min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 48px}
+header{text-align:center;position:relative;padding-top:8px}
+.seal{width:74px;height:74px;margin:0 auto 6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#d4574a,var(--red) 55%,var(--red-dark));
+  box-shadow:0 4px 14px rgba(140,43,33,.45),inset 0 0 0 3px rgba(255,235,220,.35),inset 0 0 18px rgba(0,0,0,.25);
+  display:grid;place-items:center;font-size:34px;color:#ffe9d6;transform:rotate(-6deg)}
+h1{margin:4px 0 0;font-size:44px;font-weight:900;letter-spacing:.5px}
+.en{color:var(--ink-soft);font-size:13px;letter-spacing:3px;text-transform:uppercase;direction:ltr}
+.tag{margin:8px 0 0;color:var(--ink-soft);font-size:17px}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.stat{background:rgba(255,251,240,.65);border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:14px;color:var(--ink-soft)}
+.stat b{color:var(--red-dark)}
+.thread{height:0;border-top:2px dashed var(--red);opacity:.55;margin:6px 10px 18px;position:relative}
+.thread::after{content:'✂';position:absolute;inset-inline-start:-4px;top:-13px;color:var(--red);font-size:16px}
+.manuscript{background:linear-gradient(180deg,#fdf6e3,#f8ecd2);
+  border:1px solid var(--line);border-radius:6px 22px 6px 22px;
+  box-shadow:0 10px 30px rgba(93,74,54,.22),inset 0 0 60px rgba(184,134,47,.12);
+  padding:26px 24px 20px;position:relative}
+.manuscript::before{content:'';position:absolute;inset:8px;border:1.5px dashed rgba(178,58,46,.4);
+  border-radius:4px 18px 4px 18px;pointer-events:none}
+.chapter-tag{text-align:center;color:var(--gold);font-weight:700;font-size:15px;margin-bottom:4px}
+.progress{height:8px;background:rgba(93,74,54,.15);border-radius:99px;overflow:hidden;margin:8px 4px 16px}
+.progress i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red),var(--red) 8px,var(--red-dark) 8px,var(--red-dark) 16px);border-radius:99px;transition:width .6s}
+#story{font-size:23px;line-height:2.05;text-align:justify;word-spacing:1px}
+#story .w{display:inline}
+#story .w.new{animation:inkIn .9s ease both;color:var(--red-dark);font-weight:700}
+#story .w.last{background:linear-gradient(transparent 62%,rgba(255,205,90,.75) 62%);padding:0 3px;border-radius:3px;font-weight:800}
+@keyframes inkIn{from{opacity:0;filter:blur(4px);transform:translateY(4px)}to{opacity:1;filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){#story .w.new{animation:none}}
+.last-writer{text-align:center;margin-top:14px;color:var(--ink-soft);font-size:15px}
+.last-writer b{color:var(--ink)}
+form.add{margin-top:20px;background:rgba(255,251,240,.7);border:1px solid var(--line);
+  border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(93,74,54,.15)}
+form.add label{display:block;font-weight:700;margin-bottom:8px}
+.word-row{display:flex;gap:10px}
+#word{flex:1;font:inherit;font-size:22px;padding:12px 14px;border:none;border-bottom:3px solid var(--ink);
+  background:transparent;color:var(--ink);outline:none;min-height:52px}
+#word:focus{border-bottom-color:var(--red)}
+#word::placeholder{color:#a68d68}
+button.seal-btn{font:inherit;font-weight:900;font-size:18px;color:#ffe9d6;border:none;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,#d4574a,var(--red) 60%,var(--red-dark));
+  border-radius:999px;padding:12px 26px;min-height:52px;box-shadow:0 5px 16px rgba(140,43,33,.4)}
+button.seal-btn:active{transform:scale(.97)}
+button.seal-btn:disabled{opacity:.55;cursor:wait}
+.who{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.who input,.who select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:12px;background:#fffdf6;color:var(--ink);min-height:46px}
+.who input{flex:1;min-width:140px}
+#msg{min-height:24px;margin-top:10px;font-size:15px;text-align:center}
+#msg.err{color:var(--red-dark);font-weight:700}
+#msg.ok{color:#5a6e2f;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:36px}#story{font-size:20px}}
+.card{background:rgba(255,251,240,.65);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card h2{margin:0 0 10px;font-size:18px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:15px}
+.card li:last-child{border-bottom:none}
+.card .n{color:var(--red-dark);font-weight:800}
+.share{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.share a,.share button{font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;
+  padding:11px 22px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;
+  border:2px solid var(--ink);color:var(--ink);background:transparent}
+.share a{background:var(--ink);color:var(--paper)}
+.archive{margin-top:20px}
+.archive .chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;cursor:pointer;border:1.5px dashed var(--gold);background:rgba(255,251,240,.7);
+  border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink);min-height:42px}
+#archiveText{margin-top:12px;font-size:18px;line-height:1.95;text-align:justify;display:none;
+  background:rgba(255,251,240,.7);border:1px solid var(--line);border-radius:14px;padding:16px}
+footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">📖</div>
+    <h1>قصة العالم</h1>
+    <div class="en">The World's Story</div>
+    <p class="tag">قصة وحدة يكتبها العالم… كلمة منك، وكلمة من غيرك ✍️</p>
+  </header>
+
+  <div class="stats">
+    <span class="stat">🟢 متصلين الآن <b id="stOnline">–</b></span>
+    <span class="stat">✍️ كلمات القصة <b id="stWords">–</b></span>
+    <span class="stat">🧑‍🤝‍🧑 كتّاب شاركوا <b id="stWriters">–</b></span>
+  </div>
+
+  <div class="thread"></div>
+
+  <section class="manuscript" aria-label="القصة">
+    <div class="chapter-tag" id="chapterTag">الفصل الأول</div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div id="story">جارٍ فتح المخطوطة…</div>
+    <div class="last-writer" id="lastWriter"></div>
+  </section>
+
+  <form class="add" id="addForm">
+    <label for="word">أضف كلمتك للقصة (كلمة وحدة بس)</label>
+    <div class="word-row">
+      <input id="word" maxlength="24" autocomplete="off" placeholder="اكتب كلمة…">
+      <button class="seal-btn" id="addBtn" type="submit">اختمها 🖋️</button>
+    </div>
+    <div class="who">
+      <input id="name" maxlength="20" placeholder="اسمك المستعار (اختياري)">
+      <select id="country" aria-label="دولتك"></select>
+    </div>
+    <div id="msg" role="status"></div>
+  </form>
+
+  <div class="grid">
+    <section class="card"><h2>🕯️ أحدث الكتّاب</h2><ul id="recent"><li>لسا ما حد كتب</li></ul></section>
+    <section class="card"><h2>🏆 أكثر الدول مساهمة</h2><ul id="countries"><li>لسا ما حد كتب</li></ul></section>
+  </div>
+
+  <section class="card archive" id="archiveBox" hidden>
+    <h2>📚 فصول خلصت — اقرأها</h2>
+    <div class="chips" id="archiveChips"></div>
+    <div id="archiveText"></div>
+  </section>
+
+  <div class="share">
+    <a id="waShare" target="_blank" rel="noopener">شاركها واتساب 💬</a>
+    <button id="copyBtn" type="button">انسخ الرابط 🔗</button>
+  </div>
+
+  <footer>كل كلمة تنكتب تبقى في القصة… اختر كلمتك زين 🌍</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const COUNTRIES = ['عُمان 🇴🇲','السعودية 🇸🇦','الإمارات 🇦🇪','قطر 🇶🇦','الكويت 🇰🇼','البحرين 🇧🇭','مصر 🇪🇬','الأردن 🇯🇴','العراق 🇮🇶','اليمن 🇾🇪','المغرب 🇲🇦','الجزائر 🇩🇿','تونس 🇹🇳','ليبيا 🇱🇾','السودان 🇸🇩','فلسطين 🇵🇸','لبنان 🇱🇧','سوريا 🇸🇾','أمريكا 🇺🇸','بريطانيا 🇬🇧','فرنسا 🇫🇷','ألمانيا 🇪🇪','إسبانيا 🇪🇸','إيطاليا 🇮🇹','تركيا 🇹🇷','الهند 🇮🇳','باكستان 🇵🇰','الصين 🇨🇳','اليابان 🇯🇵','كوريا 🇰🇷','البرازيل 🇧🇷','المكسيك 🇲🇽','كندا 🇨🇦','أستراليا 🇦🇺','روسيا 🇷🇺','إندونيسيا 🇮🇩','ماليزيا 🇲🇾','نيجيريا 🇳🇬','كينيا 🇰🇪','جنوب أفريقيا 🇿🇦','أخرى 🌍'];
+// إصلاح علم ألمانيا
+COUNTRIES[COUNTRIES.findIndex(c=>c.startsWith('ألمانيا'))] = 'ألمانيا 🇩🇪';
+$('country').innerHTML = COUNTRIES.map(c=>{
+  const name = c.replace(/ [^ ]+$/,'');
+  return `<option value="${name}">${c}</option>`;
+}).join('');
+
+let pid = localStorage.getItem('qa_pid');
+if(!pid){ pid = 'p' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('qa_pid', pid); }
+$('name').value = localStorage.getItem('qa_name') || '';
+$('country').value = localStorage.getItem('qa_country') || 'عُمان';
+$('name').addEventListener('change', e=>localStorage.setItem('qa_name', e.target.value.trim()));
+$('country').addEventListener('change', e=>localStorage.setItem('qa_country', e.target.value));
+
+const CH_NAMES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+let curChapter = 0, curCount = -1;
+
+function esc(s){ return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render(s){
+  $('stOnline').textContent = s.online;
+  $('stWords').textContent = s.totalWords;
+  $('stWriters').textContent = s.writers;
+  $('chapterTag').textContent = 'الفصل ' + (CH_NAMES[s.chapter-1] || s.chapter) + ' · ' + s.words.length + ' / ' + s.limit + ' كلمة';
+  $('progBar').style.width = Math.min(100, s.words.length / s.limit * 100) + '%';
+  const sameChapter = s.chapter === curChapter;
+  if(!sameChapter || s.words.length !== curCount){
+    const prev = sameChapter ? curCount : 0;
+    $('story').innerHTML = s.words.map((x,i)=>{
+      const cls = 'w' + (i >= prev && prev > 0 ? ' new' : '') + (i === s.words.length-1 ? ' last' : '');
+      return `<span class="${cls}" title="${esc(x.flag)} ${esc(x.name)}">${esc(x.w)}</span>`;
+    }).join(' ');
+    curChapter = s.chapter; curCount = s.words.length;
+  }
+  if(s.lastWriter) $('lastWriter').innerHTML =
+    `آخر كلمة كتبها ${esc(s.lastWriter.flag)} <b>${esc(s.lastWriter.name)}</b> من ${esc(s.lastWriter.country)}… دورك تكمل`;
+  $('recent').innerHTML = s.recent.length
+    ? s.recent.map(r=>`<li><span>${esc(r.flag)} ${esc(r.name)}</span><span class="n">«${esc(r.word)}»</span></li>`).join('')
+    : '<li>لسا ما حد كتب، كن أول واحد</li>';
+  $('countries').innerHTML = s.countries.length
+    ? s.countries.map(c=>`<li><span>${esc(c.flag)} ${esc(c.country)}</span><span class="n">${c.n} كلمة</span></li>`).join('')
+    : '<li>لسا ما حد كتب، كن أول واحد</li>';
+  if(s.archive.length){
+    $('archiveBox').hidden = false;
+    $('archiveChips').innerHTML = s.archive.map(a=>
+      `<button type="button" class="chip" data-ch="${a.num}">الفصل ${CH_NAMES[a.num-1]||a.num} (${a.count} كلمة)</button>`).join('');
+    document.querySelectorAll('.chip').forEach(btn=>btn.onclick = async ()=>{
+      const r = await fetch('/api/archive/' + btn.dataset.ch);
+      const d = await r.json();
+      const box = $('archiveText');
+      box.style.display = 'block';
+      box.textContent = d.text || d.error || '';
+    });
+  }
+}
+
+async function poll(){
+  try{ const r = await fetch('/api/state'); render(await r.json()); }catch(e){}
+}
+async function heartbeat(){
+  try{ await fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pid})}); }catch(e){}
+}
+poll(); heartbeat();
+setInterval(poll, 3000);
+setInterval(heartbeat, 10000);
+
+function showMsg(t, cls){ const m=$('msg'); m.textContent=t; m.className=cls||''; }
+
+$('addForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const word = $('word').value.trim();
+  if(!word) return showMsg('اكتب كلمة أول ✍️','err');
+  if(/\s/.test(word)) return showMsg('كلمة وحدة بس يا بطل، بدون مسافات','err');
+  $('addBtn').disabled = true;
+  try{
+    const r = await fetch('/api/word',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({pid, word, name:$('name').value.trim(), country:$('country').value})});
+    const d = await r.json();
+    if(r.ok){
+      $('word').value='';
+      localStorage.setItem('qa_name', $('name').value.trim());
+      showMsg(d.closed ? 'كلمتك ختمت الفصل! بدأ فصل جديد 🎉' : 'انكتبت كلمتك في قصة العالم 📖','ok');
+      render(d.state);
+    } else showMsg(d.error || 'صار خطأ، حاول مرة ثانية','err');
+  }catch(err){ showMsg('ما وصلنا للخادم، حاول مرة ثانية','err'); }
+  $('addBtn').disabled = false;
+  $('word').focus();
+});
+
+const shareText = 'قصة العالم 📖 قصة وحدة يكتبها العالم كلمة كلمة، أضف كلمتك: ' + location.href;
+$('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+$('copyBtn').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(location.href); showMsg('اننسخ الرابط 🔗','ok'); }
+  catch(e){ showMsg(location.href,'ok'); }
+};
+</script>
+</body>
+</html>
