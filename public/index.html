@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قصة العالم | كلمة منك وكلمة من العالم</title>
-<meta name="description" content="قصة وحدة يكتبها العالم كلمة كلمة. أضف كلمتك وخلي القصة تكمل.">
-<meta property="og:title" content="قصة العالم 📖">
-<meta property="og:description" content="قصة وحدة يكتبها العالم كلمة كلمة. أضف كلمتك!">
+<title>قصة العالم | جملة منك وجملة من العالم</title>
+<meta name="description" content="قصة وحدة يكتبها العالم، كل واحد يضيف جملة من 3 إلى 5 كلمات. The World's Story — everyone adds a sentence of 3 to 5 words.">
+<meta property="og:title" content="قصة العالم 📖 The World's Story">
+<meta property="og:description" content="قصة وحدة يكتبها العالم، كل واحد يضيف جملة من 3 إلى 5 كلمات. Everyone adds a sentence of 3 to 5 words!">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:url" content="https://qissat-alalam-production.up.railway.app/">
+<meta property="og:image" content="https://qissat-alalam-production.up.railway.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="قصة العالم 📖">
-<meta name="twitter:description" content="قصة وحدة يكتبها العالم كلمة كلمة. أضف كلمتك!">
-<meta name="twitter:image" content="/og.jpg">
+<meta name="twitter:title" content="قصة العالم 📖 The World's Story">
+<meta name="twitter:description" content="قصة وحدة يكتبها العالم، كل واحد يضيف جملة من 3 إلى 5 كلمات. Everyone adds a sentence of 3 to 5 words!">
+<meta name="twitter:image" content="https://qissat-alalam-production.up.railway.app/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web@1.0.0/thmanyah.css">
 <style>
 :root{
@@ -29,12 +32,17 @@ body{margin:0;font-family:'Thmanyah',system-ui,sans-serif;color:var(--ink);
   min-height:100vh}
 .wrap{max-width:760px;margin:0 auto;padding:18px 14px 48px}
 header{text-align:center;position:relative;padding-top:8px}
+.lang-toggle{position:absolute;top:6px;inset-inline-end:0;display:flex;border:1.5px solid var(--gold);
+  border-radius:999px;overflow:hidden;background:rgba(255,251,240,.75);box-shadow:0 3px 10px rgba(93,74,54,.18)}
+.lang-toggle button{font:inherit;font-weight:800;font-size:14px;border:none;background:transparent;
+  color:var(--ink-soft);padding:8px 14px;min-height:40px;cursor:pointer}
+.lang-toggle button.active{background:radial-gradient(circle at 35% 30%,#d4574a,var(--red) 60%,var(--red-dark));color:#ffe9d6}
 .seal{width:74px;height:74px;margin:0 auto 6px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#d4574a,var(--red) 55%,var(--red-dark));
   box-shadow:0 4px 14px rgba(140,43,33,.45),inset 0 0 0 3px rgba(255,235,220,.35),inset 0 0 18px rgba(0,0,0,.25);
   display:grid;place-items:center;font-size:34px;color:#ffe9d6;transform:rotate(-6deg)}
 h1{margin:4px 0 0;font-size:44px;font-weight:900;letter-spacing:.5px}
-.en{color:var(--ink-soft);font-size:13px;letter-spacing:3px;text-transform:uppercase;direction:ltr}
+.subtitle{color:var(--ink-soft);font-size:13px;letter-spacing:3px;text-transform:uppercase}
 .tag{margin:8px 0 0;color:var(--ink-soft);font-size:17px}
 .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
 .stat{background:rgba(255,251,240,.65);border:1px solid var(--line);border-radius:999px;
@@ -63,10 +71,15 @@ form.add{margin-top:20px;background:rgba(255,251,240,.7);border:1px solid var(--
   border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(93,74,54,.15)}
 form.add label{display:block;font-weight:700;margin-bottom:8px}
 .word-row{display:flex;gap:10px}
-#word{flex:1;font:inherit;font-size:22px;padding:12px 14px;border:none;border-bottom:3px solid var(--ink);
+#word{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 14px;border:none;border-bottom:3px solid var(--ink);
   background:transparent;color:var(--ink);outline:none;min-height:52px}
 #word:focus{border-bottom-color:var(--red)}
 #word::placeholder{color:#a68d68}
+.count-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--ink-soft)}
+#wordCount{font-weight:900;color:var(--ink-soft);background:rgba(184,134,47,.16);
+  border:1px dashed var(--gold);border-radius:999px;padding:2px 12px;direction:ltr;unicode-bidi:isolate}
+#wordCount.good{color:#5a6e2f;border-color:#5a6e2f;background:rgba(90,110,47,.14)}
+#wordCount.bad{color:var(--red-dark);border-color:var(--red);background:rgba(178,58,46,.12)}
 button.seal-btn{font:inherit;font-weight:900;font-size:18px;color:#ffe9d6;border:none;cursor:pointer;
   background:radial-gradient(circle at 35% 30%,#d4574a,var(--red) 60%,var(--red-dark));
   border-radius:999px;padding:12px 26px;min-height:52px;box-shadow:0 5px 16px rgba(140,43,33,.4)}
@@ -80,13 +93,14 @@ button.seal-btn:disabled{opacity:.55;cursor:wait}
 #msg.err{color:var(--red-dark);font-weight:700}
 #msg.ok{color:#5a6e2f;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:36px}#story{font-size:20px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:34px}#story{font-size:20px}
+  .lang-toggle{position:static;justify-content:center;width:max-content;margin:0 auto 12px}}
 .card{background:rgba(255,251,240,.65);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .card h2{margin:0 0 10px;font-size:18px}
 .card ul{list-style:none;margin:0;padding:0}
 .card li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:15px}
 .card li:last-child{border-bottom:none}
-.card .n{color:var(--red-dark);font-weight:800}
+.card .n{color:var(--red-dark);font-weight:800;text-align:end}
 .share{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
 .share a,.share button{font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;
   padding:11px 22px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;
@@ -104,32 +118,40 @@ footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
 <body>
 <div class="wrap">
   <header>
+    <div class="lang-toggle" role="group" aria-label="اللغة / Language">
+      <button type="button" id="langAr">عربي</button>
+      <button type="button" id="langEn">English</button>
+    </div>
     <div class="seal">📖</div>
-    <h1>قصة العالم</h1>
-    <div class="en">The World's Story</div>
-    <p class="tag">قصة وحدة يكتبها العالم… كلمة منك، وكلمة من غيرك ✍️</p>
+    <h1 id="siteTitle">قصة العالم</h1>
+    <div class="subtitle" id="siteSubtitle">The World's Story</div>
+    <p class="tag" id="tagline">قصة وحدة يكتبها العالم… جملة منك، وجملة من غيرك ✍️</p>
   </header>
 
   <div class="stats">
-    <span class="stat">🟢 متصلين الآن <b id="stOnline">–</b></span>
-    <span class="stat">✍️ كلمات القصة <b id="stWords">–</b></span>
-    <span class="stat">🧑‍🤝‍🧑 كتّاب شاركوا <b id="stWriters">–</b></span>
+    <span class="stat">🟢 <span id="stOnlineLabel">متصلين الآن</span> <b id="stOnline">–</b></span>
+    <span class="stat">✍️ <span id="stWordsLabel">كلمات القصة</span> <b id="stWords">–</b></span>
+    <span class="stat">🧑‍🤝‍🧑 <span id="stWritersLabel">كتّاب شاركوا</span> <b id="stWriters">–</b></span>
   </div>
 
   <div class="thread"></div>
 
-  <section class="manuscript" aria-label="القصة">
+  <section class="manuscript" id="manuscript" aria-label="القصة">
     <div class="chapter-tag" id="chapterTag">الفصل الأول</div>
     <div class="progress"><i id="progBar" style="width:0%"></i></div>
-    <div id="story">جارٍ فتح المخطوطة…</div>
+    <div id="story" dir="auto">جارٍ فتح المخطوطة…</div>
     <div class="last-writer" id="lastWriter"></div>
   </section>
 
   <form class="add" id="addForm">
-    <label for="word">أضف كلمتك للقصة (كلمة وحدة بس)</label>
+    <label for="word" id="addLabel">أضف جملتك للقصة (من 3 إلى 5 كلمات)</label>
     <div class="word-row">
-      <input id="word" maxlength="24" autocomplete="off" placeholder="اكتب كلمة…">
+      <input id="word" maxlength="90" autocomplete="off" placeholder="اكتب جملة قصيرة…">
       <button class="seal-btn" id="addBtn" type="submit">اختمها 🖋️</button>
+    </div>
+    <div class="count-row">
+      <span id="wordHint">اكتب من 3 إلى 5 كلمات</span>
+      <span id="wordCount">0/5</span>
     </div>
     <div class="who">
       <input id="name" maxlength="20" placeholder="اسمك المستعار (اختياري)">
@@ -139,14 +161,14 @@ footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
   </form>
 
   <div class="grid">
-    <section class="card"><h2>🕯️ أحدث الكتّاب</h2><ul id="recent"><li>لسا ما حد كتب</li></ul></section>
-    <section class="card"><h2>🏆 أكثر الدول مساهمة</h2><ul id="countries"><li>لسا ما حد كتب</li></ul></section>
+    <section class="card"><h2 id="recentTitle">🕯️ أحدث الكتّاب</h2><ul id="recent"><li>لسا ما حد كتب</li></ul></section>
+    <section class="card"><h2 id="countriesTitle">🏆 أكثر الدول مساهمة</h2><ul id="countries"><li>لسا ما حد كتب</li></ul></section>
   </div>
 
   <section class="card archive" id="archiveBox" hidden>
-    <h2>📚 فصول خلصت — اقرأها</h2>
+    <h2 id="archiveTitle">📚 فصول خلصت — اقرأها</h2>
     <div class="chips" id="archiveChips"></div>
-    <div id="archiveText"></div>
+    <div id="archiveText" dir="auto"></div>
   </section>
 
   <div class="share">
@@ -154,60 +176,203 @@ footer{text-align:center;color:var(--ink-soft);font-size:13px;margin-top:30px}
     <button id="copyBtn" type="button">انسخ الرابط 🔗</button>
   </div>
 
-  <footer>كل كلمة تنكتب تبقى في القصة… اختر كلمتك زين 🌍</footer>
+  <footer id="footerText">كل جملة تنكتب تبقى في القصة… اختر كلماتك زين 🌍</footer>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const COUNTRIES = ['عُمان 🇴🇲','السعودية 🇸🇦','الإمارات 🇦🇪','قطر 🇶🇦','الكويت 🇰🇼','البحرين 🇧🇭','مصر 🇪🇬','الأردن 🇯🇴','العراق 🇮🇶','اليمن 🇾🇪','المغرب 🇲🇦','الجزائر 🇩🇿','تونس 🇹🇳','ليبيا 🇱🇾','السودان 🇸🇩','فلسطين 🇵🇸','لبنان 🇱🇧','سوريا 🇸🇾','أمريكا 🇺🇸','بريطانيا 🇬🇧','فرنسا 🇫🇷','ألمانيا 🇪🇪','إسبانيا 🇪🇸','إيطاليا 🇮🇹','تركيا 🇹🇷','الهند 🇮🇳','باكستان 🇵🇰','الصين 🇨🇳','اليابان 🇯🇵','كوريا 🇰🇷','البرازيل 🇧🇷','المكسيك 🇲🇽','كندا 🇨🇦','أستراليا 🇦🇺','روسيا 🇷🇺','إندونيسيا 🇮🇩','ماليزيا 🇲🇾','نيجيريا 🇳🇬','كينيا 🇰🇪','جنوب أفريقيا 🇿🇦','أخرى 🌍'];
-// إصلاح علم ألمانيا
-COUNTRIES[COUNTRIES.findIndex(c=>c.startsWith('ألمانيا'))] = 'ألمانيا 🇩🇪';
-$('country').innerHTML = COUNTRIES.map(c=>{
-  const name = c.replace(/ [^ ]+$/,'');
-  return `<option value="${name}">${c}</option>`;
-}).join('');
+
+// [الاسم بالعربي (قيمة الخادم), الاسم بالإنجليزي, العلم]
+const COUNTRIES = [
+  ['عُمان','Oman','🇴🇲'],['السعودية','Saudi Arabia','🇸🇦'],['الإمارات','UAE','🇦🇪'],['قطر','Qatar','🇶🇦'],
+  ['الكويت','Kuwait','🇰🇼'],['البحرين','Bahrain','🇧🇭'],['مصر','Egypt','🇪🇬'],['الأردن','Jordan','🇯🇴'],
+  ['العراق','Iraq','🇮🇶'],['اليمن','Yemen','🇾🇪'],['المغرب','Morocco','🇲🇦'],['الجزائر','Algeria','🇩🇿'],
+  ['تونس','Tunisia','🇹🇳'],['ليبيا','Libya','🇱🇾'],['السودان','Sudan','🇸🇩'],['فلسطين','Palestine','🇵🇸'],
+  ['لبنان','Lebanon','🇱🇧'],['سوريا','Syria','🇸🇾'],['أمريكا','USA','🇺🇸'],['بريطانيا','UK','🇬🇧'],
+  ['فرنسا','France','🇫🇷'],['ألمانيا','Germany','🇩🇪'],['إسبانيا','Spain','🇪🇸'],['إيطاليا','Italy','🇮🇹'],
+  ['تركيا','Turkey','🇹🇷'],['الهند','India','🇮🇳'],['باكستان','Pakistan','🇵🇰'],['الصين','China','🇨🇳'],
+  ['اليابان','Japan','🇯🇵'],['كوريا','South Korea','🇰🇷'],['البرازيل','Brazil','🇧🇷'],['المكسيك','Mexico','🇲🇽'],
+  ['كندا','Canada','🇨🇦'],['أستراليا','Australia','🇦🇺'],['روسيا','Russia','🇷🇺'],['إندونيسيا','Indonesia','🇮🇩'],
+  ['ماليزيا','Malaysia','🇲🇾'],['نيجيريا','Nigeria','🇳🇬'],['كينيا','Kenya','🇰🇪'],
+  ['جنوب أفريقيا','South Africa','🇿🇦'],['أخرى','Other','🌍']
+];
+const countryEn = {};
+COUNTRIES.forEach(c => countryEn[c[0]] = c[1]);
+
+const I18N = {
+  ar: {
+    title: 'قصة العالم | جملة منك وجملة من العالم',
+    siteTitle: 'قصة العالم', siteSubtitle: "The World's Story",
+    tagline: 'قصة وحدة يكتبها العالم… جملة منك، وجملة من غيرك ✍️',
+    online: 'متصلين الآن', storyWords: 'كلمات القصة', writers: 'كتّاب شاركوا',
+    storyLabel: 'القصة', opening: 'جارٍ فتح المخطوطة…',
+    addLabel: 'أضف جملتك للقصة (من 3 إلى 5 كلمات)',
+    placeholder: 'اكتب جملة قصيرة…', seal: 'اختمها 🖋️',
+    hint: 'اكتب من 3 إلى 5 كلمات',
+    hintMore: n => 'زيد ' + n + (n === 1 ? ' كلمة' : ' كلمات') + ' وتكمل جملتك',
+    hintGood: 'تمام! جملتك جاهزة للختم ✅',
+    hintTooMany: 'طويلة شوي، خلّها 5 كلمات كحد أقصى',
+    namePlaceholder: 'اسمك المستعار (اختياري)', countryLabel: 'دولتك',
+    recentTitle: '🕯️ أحدث الكتّاب', countriesTitle: '🏆 أكثر الدول مساهمة',
+    archiveTitle: '📚 فصول خلصت — اقرأها',
+    nobody: 'لسا ما حد كتب، كن أول واحد',
+    wa: 'شاركها واتساب 💬', copy: 'انسخ الرابط 🔗',
+    footer: 'كل جملة تنكتب تبقى في القصة… اختر كلماتك زين 🌍',
+    chapter: n => 'الفصل ' + (CH_NAMES[n-1] || n),
+    wordsUnit: 'كلمة',
+    lastBy: (flag, name, country) => 'آخر جملة كتبها ' + flag + ' <b>' + name + '</b> من ' + country + '… دورك تكمل',
+    storyBegun: 'القصة بدأت… دورك تكملها بجملة من 3 إلى 5 كلمات',
+    narrator: 'الراوي',
+    writeFirst: 'اكتب جملة قصيرة أول ✍️',
+    tooFew: 'قرّبت! اكتب 3 كلمات على الأقل',
+    tooMany: 'طويلة شوي، خلّها 5 كلمات كحد أقصى',
+    sealed: 'انكتبت جملتك في قصة العالم 📖',
+    sealedChapter: 'جملتك ختمت الفصل! بدأ فصل جديد 🎉',
+    genericError: 'صار خطأ، حاول مرة ثانية',
+    serverError: 'ما وصلنا للخادم، حاول مرة ثانية',
+    copied: 'اننسخ الرابط 🔗',
+    shareText: 'قصة العالم 📖 قصة وحدة يكتبها العالم، كل واحد يضيف جملة من 3 إلى 5 كلمات. أضف جملتك: '
+  },
+  en: {
+    title: "The World's Story | A sentence from you, a sentence from the world",
+    siteTitle: "The World's Story", siteSubtitle: 'قصة العالم',
+    tagline: 'One story written by the whole world… a sentence from you, a sentence from someone else ✍️',
+    online: 'Online now', storyWords: 'Story words', writers: 'Writers so far',
+    storyLabel: 'The story', opening: 'Opening the manuscript…',
+    addLabel: 'Add your sentence to the story (3 to 5 words)',
+    placeholder: 'Write a short sentence…', seal: 'Seal it 🖋️',
+    hint: 'Write 3 to 5 words',
+    hintMore: n => 'Add ' + n + ' more word' + (n === 1 ? '' : 's') + ' to finish your sentence',
+    hintGood: 'Perfect! Your sentence is ready to seal ✅',
+    hintTooMany: 'A little long — keep it to 5 words at most',
+    namePlaceholder: 'Your nickname (optional)', countryLabel: 'Your country',
+    recentTitle: '🕯️ Latest writers', countriesTitle: '🏆 Top contributing countries',
+    archiveTitle: '📚 Finished chapters — read them',
+    nobody: 'No one has written yet, be the first',
+    wa: 'Share on WhatsApp 💬', copy: 'Copy the link 🔗',
+    footer: 'Every sentence stays in the story… choose your words well 🌍',
+    chapter: n => 'Chapter ' + n,
+    wordsUnit: 'words',
+    lastBy: (flag, name, country) => 'Last sentence by ' + flag + ' <b>' + name + '</b> from ' + country + '… your turn to continue',
+    storyBegun: 'The story has begun… continue it with a sentence of 3 to 5 words',
+    narrator: 'The Narrator',
+    writeFirst: 'Write a short sentence first ✍️',
+    tooFew: 'Almost there! Write at least 3 words',
+    tooMany: 'A little long — keep it to 5 words at most',
+    sealed: "Your sentence is now part of the world's story 📖",
+    sealedChapter: 'Your sentence sealed the chapter! A new one has begun 🎉',
+    genericError: 'Something went wrong, try again',
+    serverError: "Couldn't reach the server, try again",
+    copied: 'Link copied 🔗',
+    shareText: "The World's Story 📖 One story written by everyone, each person adds a sentence of 3 to 5 words. Add yours: "
+  }
+};
+const CH_NAMES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+
+let lang = localStorage.getItem('qa_lang') === 'en' ? 'en' : 'ar';
+const t = k => I18N[lang][k];
+const countryName = c => lang === 'en' ? (countryEn[c] || c) : c;
+const writerName = n => n === 'الراوي' ? t('narrator') : n;
 
 let pid = localStorage.getItem('qa_pid');
 if(!pid){ pid = 'p' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('qa_pid', pid); }
 $('name').value = localStorage.getItem('qa_name') || '';
-$('country').value = localStorage.getItem('qa_country') || 'عُمان';
 $('name').addEventListener('change', e=>localStorage.setItem('qa_name', e.target.value.trim()));
 $('country').addEventListener('change', e=>localStorage.setItem('qa_country', e.target.value));
 
-const CH_NAMES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-let curChapter = 0, curCount = -1;
+function buildCountries(){
+  const current = $('country').value || localStorage.getItem('qa_country') || 'عُمان';
+  $('country').innerHTML = COUNTRIES.map(c =>
+    `<option value="${c[0]}">${lang === 'en' ? c[1] : c[0]} ${c[2]}</option>`).join('');
+  $('country').value = COUNTRIES.some(c => c[0] === current) ? current : 'عُمان';
+}
 
-function esc(s){ return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function countWords(s){ const v = s.trim(); return v ? v.split(/\s+/).length : 0; }
+function updateCounter(){
+  const n = countWords($('word').value);
+  const badge = $('wordCount');
+  badge.textContent = n + '/5';
+  badge.className = n >= 3 && n <= 5 ? 'good' : (n > 5 ? 'bad' : '');
+  $('wordHint').textContent = n === 0 ? t('hint')
+    : n < 3 ? t('hintMore')(3 - n)
+    : n <= 5 ? t('hintGood') : t('hintTooMany');
+}
+$('word').addEventListener('input', updateCounter);
+
+let lastState = null;
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  document.title = t('title');
+  $('siteTitle').textContent = t('siteTitle');
+  $('siteSubtitle').textContent = t('siteSubtitle');
+  $('tagline').textContent = t('tagline');
+  $('stOnlineLabel').textContent = t('online');
+  $('stWordsLabel').textContent = t('storyWords');
+  $('stWritersLabel').textContent = t('writers');
+  $('manuscript').setAttribute('aria-label', t('storyLabel'));
+  if(!lastState) $('story').textContent = t('opening');
+  $('addLabel').textContent = t('addLabel');
+  $('word').placeholder = t('placeholder');
+  $('addBtn').textContent = t('seal');
+  $('name').placeholder = t('namePlaceholder');
+  $('country').setAttribute('aria-label', t('countryLabel'));
+  $('recentTitle').textContent = t('recentTitle');
+  $('countriesTitle').textContent = t('countriesTitle');
+  $('archiveTitle').textContent = t('archiveTitle');
+  $('waShare').textContent = t('wa');
+  $('copyBtn').textContent = t('copy');
+  $('footerText').textContent = t('footer');
+  $('langAr').classList.toggle('active', lang === 'ar');
+  $('langEn').classList.toggle('active', lang === 'en');
+  $('langAr').setAttribute('aria-pressed', lang === 'ar');
+  $('langEn').setAttribute('aria-pressed', lang === 'en');
+  buildCountries();
+  updateCounter();
+  $('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(t('shareText') + location.href);
+  if(lastState){ curCount = -1; render(lastState); }
+}
+$('langAr').onclick = ()=>{ lang = 'ar'; localStorage.setItem('qa_lang', lang); applyLang(); };
+$('langEn').onclick = ()=>{ lang = 'en'; localStorage.setItem('qa_lang', lang); applyLang(); };
+
+let curChapter = 0, curCount = -1;
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 function render(s){
+  lastState = s;
   $('stOnline').textContent = s.online;
   $('stWords').textContent = s.totalWords;
   $('stWriters').textContent = s.writers;
-  $('chapterTag').textContent = 'الفصل ' + (CH_NAMES[s.chapter-1] || s.chapter) + ' · ' + s.words.length + ' / ' + s.limit + ' كلمة';
+  $('chapterTag').textContent = t('chapter')(s.chapter) + ' · ' + s.words.length + ' / ' + s.limit + ' ' + t('wordsUnit');
   $('progBar').style.width = Math.min(100, s.words.length / s.limit * 100) + '%';
   const sameChapter = s.chapter === curChapter;
   if(!sameChapter || s.words.length !== curCount){
-    const prev = sameChapter ? curCount : 0;
+    const prev = sameChapter && curCount > 0 ? curCount : s.words.length;
+    const lastGid = s.words.length ? s.words[s.words.length-1].gid : null;
     $('story').innerHTML = s.words.map((x,i)=>{
-      const cls = 'w' + (i >= prev && prev > 0 ? ' new' : '') + (i === s.words.length-1 ? ' last' : '');
-      return `<span class="${cls}" title="${esc(x.flag)} ${esc(x.name)}">${esc(x.w)}</span>`;
+      const cls = 'w' + (i >= prev ? ' new' : '') + (lastGid && x.gid === lastGid ? ' last' : '');
+      return `<span class="${cls}" title="${esc(x.flag)} ${esc(writerName(x.name))}">${esc(x.w)}</span>`;
     }).join(' ');
     curChapter = s.chapter; curCount = s.words.length;
   }
-  if(s.lastWriter) $('lastWriter').innerHTML =
-    `آخر كلمة كتبها ${esc(s.lastWriter.flag)} <b>${esc(s.lastWriter.name)}</b> من ${esc(s.lastWriter.country)}… دورك تكمل`;
+  if(s.lastWriter){
+    $('lastWriter').innerHTML = s.lastWriter.sys
+      ? esc(t('storyBegun'))
+      : t('lastBy')(esc(s.lastWriter.flag), esc(writerName(s.lastWriter.name)), esc(countryName(s.lastWriter.country)));
+  }
+  const quote = lang === 'en' ? ['“','”'] : ['«','»'];
   $('recent').innerHTML = s.recent.length
-    ? s.recent.map(r=>`<li><span>${esc(r.flag)} ${esc(r.name)}</span><span class="n">«${esc(r.word)}»</span></li>`).join('')
-    : '<li>لسا ما حد كتب، كن أول واحد</li>';
+    ? s.recent.map(r=>`<li><span>${esc(r.flag)} ${esc(writerName(r.name))}</span><span class="n">${quote[0]}${esc(r.sentence || r.word)}${quote[1]}</span></li>`).join('')
+    : '<li>' + esc(t('nobody')) + '</li>';
   $('countries').innerHTML = s.countries.length
-    ? s.countries.map(c=>`<li><span>${esc(c.flag)} ${esc(c.country)}</span><span class="n">${c.n} كلمة</span></li>`).join('')
-    : '<li>لسا ما حد كتب، كن أول واحد</li>';
+    ? s.countries.map(c=>`<li><span>${esc(c.flag)} ${esc(countryName(c.country))}</span><span class="n">${c.n} ${esc(t('wordsUnit'))}</span></li>`).join('')
+    : '<li>' + esc(t('nobody')) + '</li>';
   if(s.archive.length){
     $('archiveBox').hidden = false;
     $('archiveChips').innerHTML = s.archive.map(a=>
-      `<button type="button" class="chip" data-ch="${a.num}">الفصل ${CH_NAMES[a.num-1]||a.num} (${a.count} كلمة)</button>`).join('');
+      `<button type="button" class="chip" data-ch="${a.num}">${esc(t('chapter')(a.num))} (${a.count} ${esc(t('wordsUnit'))})</button>`).join('');
     document.querySelectorAll('.chip').forEach(btn=>btn.onclick = async ()=>{
-      const r = await fetch('/api/archive/' + btn.dataset.ch);
+      const r = await fetch('/api/archive/' + btn.dataset.ch + '?lang=' + lang);
       const d = await r.json();
       const box = $('archiveText');
       box.style.display = 'block';
@@ -222,37 +387,39 @@ async function poll(){
 async function heartbeat(){
   try{ await fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pid})}); }catch(e){}
 }
+applyLang();
 poll(); heartbeat();
 setInterval(poll, 3000);
 setInterval(heartbeat, 10000);
 
-function showMsg(t, cls){ const m=$('msg'); m.textContent=t; m.className=cls||''; }
+function showMsg(text, cls){ const m=$('msg'); m.textContent=text; m.className=cls||''; }
 
 $('addForm').addEventListener('submit', async e=>{
   e.preventDefault();
-  const word = $('word').value.trim();
-  if(!word) return showMsg('اكتب كلمة أول ✍️','err');
-  if(/\s/.test(word)) return showMsg('كلمة وحدة بس يا بطل، بدون مسافات','err');
+  const sentence = $('word').value.trim().replace(/\s+/g,' ');
+  const n = countWords(sentence);
+  if(!sentence) return showMsg(t('writeFirst'),'err');
+  if(n < 3) return showMsg(t('tooFew'),'err');
+  if(n > 5) return showMsg(t('tooMany'),'err');
   $('addBtn').disabled = true;
   try{
     const r = await fetch('/api/word',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({pid, word, name:$('name').value.trim(), country:$('country').value})});
+      body:JSON.stringify({pid, sentence, lang, name:$('name').value.trim(), country:$('country').value})});
     const d = await r.json();
     if(r.ok){
       $('word').value='';
+      updateCounter();
       localStorage.setItem('qa_name', $('name').value.trim());
-      showMsg(d.closed ? 'كلمتك ختمت الفصل! بدأ فصل جديد 🎉' : 'انكتبت كلمتك في قصة العالم 📖','ok');
+      showMsg(d.closed ? t('sealedChapter') : t('sealed'),'ok');
       render(d.state);
-    } else showMsg(d.error || 'صار خطأ، حاول مرة ثانية','err');
-  }catch(err){ showMsg('ما وصلنا للخادم، حاول مرة ثانية','err'); }
+    } else showMsg(d.error || t('genericError'),'err');
+  }catch(err){ showMsg(t('serverError'),'err'); }
   $('addBtn').disabled = false;
   $('word').focus();
 });
 
-const shareText = 'قصة العالم 📖 قصة وحدة يكتبها العالم كلمة كلمة، أضف كلمتك: ' + location.href;
-$('waShare').href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
 $('copyBtn').onclick = async ()=>{
-  try{ await navigator.clipboard.writeText(location.href); showMsg('اننسخ الرابط 🔗','ok'); }
+  try{ await navigator.clipboard.writeText(location.href); showMsg(t('copied'),'ok'); }
   catch(e){ showMsg(location.href,'ok'); }
 };
 </script>
